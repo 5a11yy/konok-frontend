@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Unbounded', 'Manrope', ui-sans-serif, sans-serif;
+
+  --color-sand-50: #fcfaf6;
+  --color-sand-100: #f7f1e7;
+  --color-sand-200: #eee2cf;
+  --color-sand-300: #e0ccae;
+  --color-ink: #2b2118;
+  --color-ink-soft: #5c4d3f;
+  --color-ochre-400: #e7a33e;
+  --color-ochre-500: #d4882a;
+  --color-ochre-600: #b86e1a;
+  --color-felt-500: #b23a2b;
+  --color-felt-600: #962f22;
+  --color-steppe-500: #4f6f52;
+  --color-steppe-600: #3f5a42;
+  --color-lake-500: #2f6f8f;
+  --color-lake-600: #255a75;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-sand-50 text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-ochre-400/40;
+  }
+}
+
+/* Орнамент «кочкор мүйүз» как тонкая полоса-разделитель */
+.ornament {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' viewBox='0 0 40 12'%3E%3Cpath d='M0 6c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' fill='none' stroke='%23d4882a' stroke-width='1.5' stroke-opacity='.55'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  height: 12px;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  border-radius: 1rem;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: rise 0.45s ease-out both; }

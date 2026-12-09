@@ -1,0 +1,107 @@
+// Хуки данных на TanStack Query. Ключи с префиксом 'me' сбрасываются при выходе.
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { api } from './api'
+import type { Region, UpdateGuideRequest } from './types'
+
+export const useGuides = (region?: Region | null) =>
+  useQuery({ queryKey: ['guides', region ?? 'all'], queryFn: () => api.guides(region) })
+
+export const useGuide = (id: number) =>
+  useQuery({ queryKey: ['guide', id], queryFn: () => api.guide(id), enabled: Number.isFinite(id) })
+
+export const usePlaces = (region?: Region | null) =>
+  useQuery({ queryKey: ['places', region ?? 'all'], queryFn: () => api.places(region) })
+
+/** AI-подбор. Кэшируем по тексту, чтобы «назад» и обновление не слали повторный запрос в AI. */
+export const useMatch = (text: string) =>
+  useQuery({
+    queryKey: ['match', text],
+    queryFn: ({ signal }) => api.match(text, signal),
+    enabled: text.trim().length > 0,
+    staleTime: Infinity,
+    gcTime: 30 * 60_000,
+    retry: false,
+  })
+
+export const useSelfTrip = (text: string) =>
+  useQuery({
+    queryKey: ['self-trip', text],
+    queryFn: ({ signal }) => api.selfTrip(text, signal),
+    enabled: text.trim().length > 0,
+    staleTime: Infinity,
+    gcTime: 30 * 60_000,
+    retry: false,
+  })
+
+export const useMyBookings = (enabled = true) =>
+  useQuery({ queryKey: ['me', 'bookings'], queryFn: api.myBookings, enabled })
+
+export const useGuideBookings = (enabled = true) =>
+  useQuery({ queryKey: ['me', 'guide-bookings'], queryFn: api.guideBookings, enabled })
+
+export const useMyGuideProfile = (enabled = true) =>
+  useQuery({ queryKey: ['me', 'guide-profile'], queryFn: api.myGuide, enabled })
+
+export const useRegionStats = () => useQuery({ queryKey: ['stats'], queryFn: api.regionStats })
+
+const useInvalidateBookings = () => {
+  const qc = useQueryClient()
+  return () => {
+    qc.invalidateQueries({ queryKey: ['me'] })
+    qc.invalidateQueries({ queryKey: ['stats'] })
+  }
+}
+
+export const useCreateBooking = () => {
+  const inv = useInvalidateBookings()
+  return useMutation({ mutationFn: api.createBooking, onSuccess: inv })
+}
+
+export const useCancelBooking = () => {
+  const inv = useInvalidateBookings()
+  return useMutation({
+    mutationFn: api.cancelBooking,
+    onSuccess: () => {
+      toast.success('Бронь отменена, деньги возвращены туристу')
+      inv()
+    },
+  })
+}
+
+export const useCompleteBooking = () => {
+  const inv = useInvalidateBookings()
+  return useMutation({
+    mutationFn: api.completeBooking,
+    onSuccess: (b) => {
+      toast.success(`Тур завершён. Вам выплачено $${b.guidePayout}`)
+      inv()
+    },
+  })
+}
+
+export const useCreateReview = () => {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: api.createReview,
+    onSuccess: (r) => {
+      toast.success(r.isMock ? 'Спасибо за отзыв! (демо: сервер пока не сохраняет отзывы)' : 'Спасибо за отзыв!')
+      qc.invalidateQueries({ queryKey: ['me'] })
+      qc.invalidateQueries({ queryKey: ['guides'] })
+      qc.invalidateQueries({ queryKey: ['guide'] })
+    },
+  })
+}
+
+export const useUpdateMyGuide = () => {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (b: UpdateGuideRequest) => api.updateMyGuide(b),
+    onSuccess: (g) => {
+      toast.success('Профиль сохранён')
+      qc.setQueryData(['me', 'guide-profile'], g)
+      qc.invalidateQueries({ queryKey: ['guides'] })
+      qc.invalidateQueries({ queryKey: ['guide', g.id] })
+    },
+  })
+}
