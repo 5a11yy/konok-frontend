@@ -35,7 +35,7 @@ createRoot(document.getElementById('root')!).render(
         <LangProvider>
           <App />
         </LangProvider>
-        <Toaster position="top-center" richColors closeButton toastOptions={{ style: { fontFamily: "Onest, ui-sans-serif, sans-serif" } }} />
+        <Toaster position="top-center" richColors closeButton toastOptions={{ style: { fontFamily: "'Konok Text', ui-sans-serif, sans-serif" } }} />
       </AuthProvider>
     </QueryClientProvider>
   </StrictMode>,

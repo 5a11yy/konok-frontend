@@ -50,6 +50,10 @@ src/pages/             экраны
 Данные с сервера (описания гидов и мест, ошибки API) приходят на русском. AI отвечает на языке запроса.
 Новый текст добавляем ключом в `src/locales/ru.ts`, TypeScript потребует перевод в `en.ts` и `ky.ts`.
 
+## Шрифты
+`public/fonts/`: Konok Display (Unbounded) и Konok Text (Manrope) с дорисованными кыргызскими Ң ң Ү ү Ө ө.
+В оригиналах этих букв нет. Шрифты собраны скриптом `scripts/fonts/patch_fonts.py`, лицензия OFL 1.1 (`public/fonts/OFL.txt`).
+
 ## Деплой
 Vercel или Netlify: импортировать репозиторий, фреймворк Vite, команда `npm run build`, папка `dist`.
 SPA-роутинг настроен (`vercel.json`, `public/_redirects`).

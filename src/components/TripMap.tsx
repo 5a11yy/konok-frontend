@@ -12,7 +12,7 @@ const pin = (n: number, color: string, active: boolean) =>
     className: '',
     iconSize: [30, 30],
     iconAnchor: [15, 15],
-    html: `<div style="width:30px;height:30px;border-radius:50%;background:${color};color:#fff;display:grid;place-items:center;font:700 13px Onest,sans-serif;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);${active ? 'transform:scale(1.3);' : ''}">${n}</div>`,
+    html: `<div style="width:30px;height:30px;border-radius:50%;background:${color};color:#fff;display:grid;place-items:center;font:700 13px 'Konok Text',sans-serif;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);${active ? 'transform:scale(1.3);' : ''}">${n}</div>`,
   })
 
 function FitBounds({ points }: { points: [number, number][] }) {
