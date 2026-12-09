@@ -31,9 +31,9 @@ export default function Layout() {
   ]
 
   const doLogout = () => {
-    logout()
     setOpen(false)
-    nav('/')
+    nav('/') // сначала уходим со защищённой страницы, иначе она перекинет на /login
+    logout()
   }
 
   const linkCls = ({ isActive }: { isActive: boolean }) =>

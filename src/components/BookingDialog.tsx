@@ -85,7 +85,7 @@ export function BookingDialog({ guide, defaultDays, onClose }: Props) {
         </div>
         <p className="mt-4 flex items-start gap-2 text-sm text-ink-soft">
           <Lock className="mt-0.5 size-4 shrink-0" />
-          Деньги заморожены и перейдут гиду только после завершения тура. Если гид отменит поездку, они вернутся вам.
+          Деньги заморожены и перейдут гиду только после завершения тура. Если поездку отменят, они вернутся вам.
         </p>
         <div className="mt-6 grid grid-cols-2 gap-3">
           <Button variant="outline" onClick={onClose}>

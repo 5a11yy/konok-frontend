@@ -18,11 +18,11 @@ export function AiLoader({ title, steps }: { title: string; steps: string[] }) {
         <span className="grid size-11 place-items-center rounded-2xl bg-ochre-500/15 text-ochre-600">
           <Sparkles className="size-5 animate-pulse" />
         </span>
-        <div>
-          <div className="font-display text-lg font-bold">{title}</div>
+        <div className="min-w-0">
+          <div className="font-display text-base font-bold sm:text-lg">{title}</div>
           <div className="text-sm text-ink-soft">{steps[stepIdx]}</div>
         </div>
-        <div className="ml-auto text-sm tabular-nums text-ink-soft">{sec} с</div>
+        <div className="ml-auto shrink-0 whitespace-nowrap text-sm tabular-nums text-ink-soft">{sec} с</div>
       </div>
       <div className="mt-5 h-2 overflow-hidden rounded-full bg-sand-200">
         <div className="h-full rounded-full bg-gradient-to-r from-ochre-400 to-felt-500 transition-all duration-1000" style={{ width: `${progress}%` }} />
