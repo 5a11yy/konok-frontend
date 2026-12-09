@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Search } from 'lucide-react'
 import { Button } from './ui'
+import { t } from '../lib/i18n'
 
 export function SearchBar({ initial, onSubmit, busy, cta }: { initial: string; onSubmit: (q: string) => void; busy?: boolean; cta: string }) {
   const [v, setV] = useState(initial)
@@ -21,8 +22,8 @@ export function SearchBar({ initial, onSubmit, busy, cta }: { initial: string; o
         onChange={(e) => setV(e.target.value)}
         maxLength={1000}
         className="min-w-0 flex-1 bg-transparent px-1 text-base focus:outline-none"
-        placeholder="Опишите поездку"
-        aria-label="Опишите поездку"
+        placeholder={t('search.ph')}
+        aria-label={t('search.ph')}
       />
       <Button type="submit" variant="secondary" loading={busy} disabled={!v.trim()}>
         {cta}

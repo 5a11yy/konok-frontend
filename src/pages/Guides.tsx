@@ -1,6 +1,7 @@
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Users } from 'lucide-react'
-import { REGION_CODES, REGIONS_SHORT } from '../lib/constants'
+import { REGION_CODES, regionShort } from '../lib/constants'
+import { t } from '../lib/i18n'
 import { useGuides } from '../lib/queries'
 import type { Region } from '../lib/types'
 import { cn } from '../lib/utils'
@@ -21,16 +22,16 @@ export default function Guides() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <h1 className="font-display text-2xl font-bold sm:text-3xl">Местные гиды</h1>
-      <p className="mt-1 text-ink-soft">Выберите регион или опишите поездку на главной, и AI подберёт лучших под бюджет.</p>
+      <h1 className="font-display text-2xl font-bold sm:text-3xl">{t('guides.title')}</h1>
+      <p className="mt-1 text-ink-soft">{t('guides.subtitle')}</p>
 
       <div className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
         <button className={chip(!region)} onClick={() => setSp({})}>
-          Все регионы
+          {t('guides.all')}
         </button>
         {REGION_CODES.map((r) => (
           <button key={r} className={chip(region === r)} onClick={() => setSp({ region: r })}>
-            {REGIONS_SHORT[r]}
+            {regionShort(r)}
           </button>
         ))}
       </div>
@@ -45,7 +46,7 @@ export default function Guides() {
         ) : g.isError ? (
           <ErrorState message={g.error.message} onRetry={() => g.refetch()} />
         ) : g.data?.length === 0 ? (
-          <EmptyState icon={<Users className="size-7" />} title="В этом регионе пока нет гидов" />
+          <EmptyState icon={<Users className="size-7" />} title={t('guides.empty')} />
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {g.data?.map((x, i) => (

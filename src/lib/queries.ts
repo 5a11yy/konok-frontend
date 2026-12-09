@@ -2,6 +2,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { api } from './api'
+import { t } from './i18n'
+import { usd } from './utils'
 import type { Region, UpdateGuideRequest } from './types'
 
 export const useGuides = (region?: Region | null) =>
@@ -63,7 +65,7 @@ export const useCancelBooking = () => {
   return useMutation({
     mutationFn: api.cancelBooking,
     onSuccess: () => {
-      toast.success('Бронь отменена, деньги возвращены туристу')
+      toast.success(t('toast.cancelled'))
       inv()
     },
   })
@@ -74,7 +76,7 @@ export const useCompleteBooking = () => {
   return useMutation({
     mutationFn: api.completeBooking,
     onSuccess: (b) => {
-      toast.success(`Тур завершён. Вам выплачено $${b.guidePayout}`)
+      toast.success(t('toast.completed', { amount: usd(b.guidePayout) }))
       inv()
     },
   })
@@ -85,7 +87,7 @@ export const useCreateReview = () => {
   return useMutation({
     mutationFn: api.createReview,
     onSuccess: (r) => {
-      toast.success(r.isMock ? 'Спасибо за отзыв! (демо: сервер пока не сохраняет отзывы)' : 'Спасибо за отзыв!')
+      toast.success(r.isMock ? t('toast.reviewMock') : t('toast.review'))
       qc.invalidateQueries({ queryKey: ['me'] })
       qc.invalidateQueries({ queryKey: ['guides'] })
       qc.invalidateQueries({ queryKey: ['guide'] })
@@ -98,7 +100,7 @@ export const useUpdateMyGuide = () => {
   return useMutation({
     mutationFn: (b: UpdateGuideRequest) => api.updateMyGuide(b),
     onSuccess: (g) => {
-      toast.success('Профиль сохранён')
+      toast.success(t('toast.profileSaved'))
       qc.setQueryData(['me', 'guide-profile'], g)
       qc.invalidateQueries({ queryKey: ['guides'] })
       qc.invalidateQueries({ queryKey: ['guide', g.id] })

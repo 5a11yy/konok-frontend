@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Languages, Lock, MapPin, Wallet } from 'lucide-react'
-import { LANGUAGES, REGIONS, TAGS, label } from '../lib/constants'
+import { languageName, regionName, tagName } from '../lib/constants'
+import { t } from '../lib/i18n'
 import { useGuide } from '../lib/queries'
 import { useBookParam } from '../lib/useBookParam'
 import { usd } from '../lib/utils'
@@ -16,7 +17,7 @@ export default function GuideProfile() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <Link to="/guides" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-ink">
-        <ArrowLeft className="size-4" /> Все гиды
+        <ArrowLeft className="size-4" /> {t('profile.back')}
       </Link>
 
       {g.isLoading && <Skeleton className="mt-4 h-96 rounded-3xl" />}
@@ -35,43 +36,43 @@ export default function GuideProfile() {
                 <h1 className="font-display text-2xl font-bold sm:text-3xl">{g.data.name}</h1>
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft">
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="size-4" /> {REGIONS[g.data.region]}
+                    <MapPin className="size-4" /> {regionName(g.data.region)}
                   </span>
                   <Rating rating={g.data.rating} count={g.data.reviewsCount} />
                 </div>
               </div>
             </div>
             <div className="ornament my-6" />
-            <h2 className="font-display font-bold">О гиде</h2>
+            <h2 className="font-display font-bold">{t('profile.about')}</h2>
             <p className="mt-2 leading-relaxed text-ink-soft">{g.data.description}</p>
 
-            <h2 className="mt-6 font-display font-bold">Специализация</h2>
+            <h2 className="mt-6 font-display font-bold">{t('profile.specialties')}</h2>
             <div className="mt-2 flex flex-wrap gap-2">
-              {g.data.specialties.map((t) => (
-                <Badge key={t} className="px-3 py-1.5 text-sm">
-                  {label(TAGS, t)}
+              {g.data.specialties.map((tag) => (
+                <Badge key={tag} className="px-3 py-1.5 text-sm">
+                  {tagName(tag)}
                 </Badge>
               ))}
             </div>
 
             <h2 className="mt-6 flex items-center gap-2 font-display font-bold">
-              <Languages className="size-5 text-ochre-600" /> Языки
+              <Languages className="size-5 text-ochre-600" /> {t('profile.languages')}
             </h2>
-            <p className="mt-2 text-ink-soft">{g.data.languages.map((l) => label(LANGUAGES, l)).join(' · ')}</p>
+            <p className="mt-2 text-ink-soft">{g.data.languages.map(languageName).join(' · ')}</p>
           </Card>
 
           <Card className="h-fit p-6 lg:sticky lg:top-24">
             <div className="flex items-center gap-2 text-sm text-ink-soft">
-              <Wallet className="size-4" /> Фиксированная цена
+              <Wallet className="size-4" /> {t('profile.fixed')}
             </div>
             <div className="mt-1 font-display text-3xl font-bold">
-              {usd(g.data.pricePerDay)} <span className="text-base font-semibold text-ink-soft">/ день</span>
+              {usd(g.data.pricePerDay)} <span className="text-base font-semibold text-ink-soft">{t('common.perDay')}</span>
             </div>
             <Button variant="secondary" size="lg" className="mt-5 w-full" onClick={() => book.open(g.data.id)}>
-              Забронировать
+              {t('common.book')}
             </Button>
             <p className="mt-4 flex items-start gap-2 text-xs text-ink-soft">
-              <Lock className="mt-0.5 size-3.5 shrink-0" /> Деньги замораживаются до завершения тура. Телефон гида откроется после оплаты.
+              <Lock className="mt-0.5 size-3.5 shrink-0" /> {t('profile.note')}
             </p>
           </Card>
         </div>

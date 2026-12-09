@@ -10,6 +10,7 @@ import {
 } from 'react'
 import { Loader2, X } from 'lucide-react'
 import { cn } from '../lib/utils'
+import { t } from '../lib/i18n'
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline' | 'success'
 type Size = 'sm' | 'md' | 'lg'
@@ -137,7 +138,7 @@ export function Dialog({
         <button
           onClick={onClose}
           className="absolute right-4 top-4 cursor-pointer rounded-full p-1.5 text-ink-soft hover:bg-sand-200"
-          aria-label="Закрыть"
+          aria-label={t('common.close')}
         >
           <X className="size-5" />
         </button>
@@ -162,11 +163,11 @@ export function EmptyState({ icon, title, text, action }: { icon?: ReactNode; ti
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
     <Card className="flex flex-col items-center px-6 py-10 text-center ring-felt-500/30">
-      <p className="font-semibold text-felt-600">Не получилось загрузить</p>
+      <p className="font-semibold text-felt-600">{t('common.loadFailed')}</p>
       <p className="mt-1 max-w-md text-sm text-ink-soft">{message}</p>
       {onRetry && (
         <Button variant="outline" size="sm" className="mt-4" onClick={onRetry}>
-          Повторить
+          {t('common.retry')}
         </Button>
       )}
     </Card>

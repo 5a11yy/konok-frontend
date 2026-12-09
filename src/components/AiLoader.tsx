@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Sparkles } from 'lucide-react'
 import { Card } from './ui'
+import { t } from '../lib/i18n'
 
 /** Поэтапный лоадер для медленных AI-запросов (10–15 с, при холодном старте до минуты). */
 export function AiLoader({ title, steps }: { title: string; steps: string[] }) {
@@ -22,14 +23,14 @@ export function AiLoader({ title, steps }: { title: string; steps: string[] }) {
           <div className="font-display text-base font-bold sm:text-lg">{title}</div>
           <div className="text-sm text-ink-soft">{steps[stepIdx]}</div>
         </div>
-        <div className="ml-auto shrink-0 whitespace-nowrap text-sm tabular-nums text-ink-soft">{sec} с</div>
+        <div className="ml-auto shrink-0 whitespace-nowrap text-sm tabular-nums text-ink-soft">{t('loader.sec', { n: sec })}</div>
       </div>
       <div className="mt-5 h-2 overflow-hidden rounded-full bg-sand-200">
         <div className="h-full rounded-full bg-gradient-to-r from-ochre-400 to-felt-500 transition-all duration-1000" style={{ width: `${progress}%` }} />
       </div>
       {sec >= 20 && (
         <p className="mt-4 text-sm text-ink-soft">
-          Сервер, похоже, просыпался после простоя. Это бывает только с первым запросом, подождите ещё немного.
+          {t('loader.wake')}
         </p>
       )}
     </Card>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, Compass, Lock, Map, Sparkles, UserRoundCheck } from 'lucide-react'
-import { EXAMPLES } from '../lib/constants'
+import { L, t } from '../lib/i18n'
 import { useGuides } from '../lib/queries'
 import { cn } from '../lib/utils'
 import { Button, Card, Skeleton } from '../components/ui'
@@ -39,23 +39,23 @@ export default function Home() {
         <Mountains />
         <div className="relative mx-auto max-w-3xl px-4 pb-44 pt-14 text-center sm:px-6 sm:pb-60 sm:pt-20">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-ochre-600 ring-1 ring-sand-300">
-            <Sparkles className="size-3.5" /> AI-подбор гидов по Кыргызстану
+            <Sparkles className="size-3.5" /> {t('home.badge')}
           </span>
           <h1 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-            Горы, юрты и озёра.
+            {t('home.title1')}
             <br />
-            <span className="text-ochre-600">Местный гид под ваш бюджет.</span>
+            <span className="text-ochre-600">{t('home.title2')}</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-ink-soft sm:text-lg">
-            Опишите поездку своими словами. AI подберёт гида или соберёт маршрут по дням.
+            {t('home.subtitle')}
           </p>
 
           <Card className="mt-8 p-3 text-left sm:p-4">
             <div className="mb-3 grid grid-cols-2 gap-1 rounded-2xl bg-sand-100 p-1" role="tablist">
               {(
                 [
-                  ['guide', 'С гидом', UserRoundCheck],
-                  ['self', 'Самостоятельно', Compass],
+                  ['guide', t('home.modeGuide'), UserRoundCheck],
+                  ['self', t('home.modeSelf'), Compass],
                 ] as const
               ).map(([m, label, Icon]) => (
                 <button
@@ -79,7 +79,7 @@ export default function Home() {
               }}
             >
               <label htmlFor="trip" className="sr-only">
-                Опишите поездку
+                {t('search.ph')}
               </label>
               <textarea
                 id="trip"
@@ -94,15 +94,13 @@ export default function Home() {
                   }
                 }}
                 placeholder={
-                  mode === 'guide'
-                    ? 'Опишите поездку: сколько дней, бюджет, регион, что хотите увидеть…'
-                    : 'Куда и на сколько дней едете, что любите: озёра, каньоны, история…'
+                  mode === 'guide' ? t('home.phGuide') : t('home.phSelf')
                 }
                 className="w-full resize-none rounded-2xl bg-transparent px-3 py-2 text-base placeholder:text-ink-soft/50 focus:outline-none sm:text-lg"
               />
               <div className="flex flex-col gap-3 border-t border-sand-200 pt-3 sm:flex-row sm:items-center">
                 <div className="flex flex-wrap gap-2">
-                  {EXAMPLES.map((ex) => (
+                  {L().examples.map((ex) => (
                     <button
                       type="button"
                       key={ex.text}
@@ -117,7 +115,7 @@ export default function Home() {
                   ))}
                 </div>
                 <Button type="submit" variant="secondary" className="shrink-0 sm:ml-auto" disabled={!text.trim()}>
-                  {mode === 'guide' ? 'Подобрать гида' : 'Построить маршрут'} <ArrowRight className="size-4" />
+                  {mode === 'guide' ? t('home.ctaGuide') : t('home.ctaSelf')} <ArrowRight className="size-4" />
                 </Button>
               </div>
             </form>
@@ -128,9 +126,9 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-3">
           {[
-            [Sparkles, 'Пишете как другу', '«5 дней, лошади, юрты, $600, Нарын». AI сам поймёт дни, бюджет, регион и интересы.'],
-            [UserRoundCheck, 'Гиды в рамках бюджета', 'Только местные гиды, которые укладываются в сумму, и объяснение, почему подходит каждый.'],
-            [Lock, 'Безопасная оплата', 'Фиксированная цена без торга. Деньги заморожены до конца тура и уходят гиду только после него.'],
+            [Sparkles, t('home.f1t'), t('home.f1d')],
+            [UserRoundCheck, t('home.f2t'), t('home.f2d')],
+            [Lock, t('home.f3t'), t('home.f3d')],
           ].map(([Icon, t, d], i) => {
             const I = Icon as typeof Map
             return (
@@ -147,11 +145,11 @@ export default function Home() {
       <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl font-bold">Лучшие гиды</h2>
-            <p className="text-sm text-ink-soft">По рейтингу отзывов туристов</p>
+            <h2 className="font-display text-2xl font-bold">{t('home.top')}</h2>
+            <p className="text-sm text-ink-soft">{t('home.topSub')}</p>
           </div>
           <Button variant="outline" size="sm" onClick={() => nav('/guides')}>
-            Все гиды <ArrowRight className="size-4" />
+            {t('home.allGuides')} <ArrowRight className="size-4" />
           </Button>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

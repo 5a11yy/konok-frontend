@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
 import { api } from './lib/api'
+import { t } from './lib/i18n'
 import Layout from './components/Layout'
 import { RequireRole } from './components/RequireRole'
 import { Skeleton } from './components/ui'
@@ -37,15 +38,15 @@ export default function App() {
     // Будим Render, пока пользователь читает главную. Если сервер спал (до минуты),
     // честно говорим об этом, а не показываем бесконечные скелетоны.
     let done = false
-    const t = setTimeout(() => {
-      if (!done) toast.loading('Сервер просыпается после простоя, это займёт до минуты…', { id: 'wake' })
+    const timer = setTimeout(() => {
+      if (!done) toast.loading(t('toast.wake'), { id: 'wake' })
     }, 4000)
     api.wakeUp().finally(() => {
       done = true
-      clearTimeout(t)
+      clearTimeout(timer)
       toast.dismiss('wake')
     })
-    return () => clearTimeout(t)
+    return () => clearTimeout(timer)
   }, [])
 
   return (

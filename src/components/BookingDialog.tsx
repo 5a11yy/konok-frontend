@@ -6,6 +6,7 @@ import { useCreateBooking } from '../lib/queries'
 import type { Booking, Guide } from '../lib/types'
 import { addDaysISO, daysWord, endDate, formatDate, todayISO, usd } from '../lib/utils'
 import { GuideAvatar } from './bits'
+import { t } from '../lib/i18n'
 import { Button, Dialog, Input, Label } from './ui'
 
 interface Props {
@@ -60,18 +61,18 @@ export function BookingDialog({ guide, defaultDays, onClose }: Props) {
       <Dialog open onClose={onClose}>
         <div className="flex flex-col items-center text-center">
           <CheckCircle2 className="size-14 text-steppe-500" />
-          <h2 className="mt-3 font-display text-xl font-bold">Гид забронирован!</h2>
+          <h2 className="mt-3 font-display text-xl font-bold">{t('book.success')}</h2>
           <p className="mt-1 text-sm text-ink-soft">
             {formatDate(done.startDate)} — {formatDate(endDate(done.startDate, done.days))}, {daysWord(done.days)}
           </p>
         </div>
         <div className="mt-6 space-y-3 rounded-2xl bg-white p-4 ring-1 ring-sand-200">
           <div className="flex justify-between text-sm">
-            <span className="text-ink-soft">Гид</span>
+            <span className="text-ink-soft">{t('book.guide')}</span>
             <b>{done.guideName}</b>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-ink-soft">Оплачено</span>
+            <span className="text-ink-soft">{t('book.paid')}</span>
             <b>{usd(done.totalPrice)}</b>
           </div>
           {done.guidePhone && (
@@ -85,14 +86,14 @@ export function BookingDialog({ guide, defaultDays, onClose }: Props) {
         </div>
         <p className="mt-4 flex items-start gap-2 text-sm text-ink-soft">
           <Lock className="mt-0.5 size-4 shrink-0" />
-          Деньги заморожены и перейдут гиду только после завершения тура. Если поездку отменят, они вернутся вам.
+          {t('book.held')}
         </p>
         <div className="mt-6 grid grid-cols-2 gap-3">
           <Button variant="outline" onClick={onClose}>
-            Закрыть
+            {t('common.close')}
           </Button>
           <Link to="/trips" className="contents">
-            <Button>Мои поездки</Button>
+            <Button>{t('nav.trips')}</Button>
           </Link>
         </div>
       </Dialog>
@@ -100,28 +101,28 @@ export function BookingDialog({ guide, defaultDays, onClose }: Props) {
   }
 
   return (
-    <Dialog open onClose={onClose} title="Бронирование гида">
+    <Dialog open onClose={onClose} title={t('book.title')}>
       <div className="mb-5 flex items-center gap-3">
         <GuideAvatar name={guide.name} id={guide.id} />
         <div>
           <div className="font-semibold">{guide.name}</div>
-          <div className="text-sm text-ink-soft">{usd(guide.pricePerDay)} / день · фиксированная цена</div>
+          <div className="text-sm text-ink-soft">{t('book.fixed', { price: usd(guide.pricePerDay) })}</div>
         </div>
       </div>
 
       {user?.role === 'GUIDE' ? (
         <p className="rounded-2xl bg-sand-100 p-4 text-sm">
-          Вы вошли как гид. Бронировать могут только туристы: выйдите и войдите как турист.
+          {t('book.guideOnly')}
         </p>
       ) : (
         <form onSubmit={submit} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label htmlFor="start">Дата начала</Label>
+              <Label htmlFor="start">{t('book.start')}</Label>
               <Input id="start" type="date" min={todayISO()} value={start} onChange={(e) => setStart(e.target.value)} required />
             </div>
             <div>
-              <Label htmlFor="days">Дней</Label>
+              <Label htmlFor="days">{t('book.days')}</Label>
               <Input
                 id="days"
                 type="number"
@@ -133,8 +134,8 @@ export function BookingDialog({ guide, defaultDays, onClose }: Props) {
               />
             </div>
           </div>
-          {!validDate && <p className="text-sm text-felt-600">Дата начала не может быть в прошлом</p>}
-          {!validDays && <p className="text-sm text-felt-600">От 1 до 30 дней</p>}
+          {!validDate && <p className="text-sm text-felt-600">{t('book.pastDate')}</p>}
+          {!validDays && <p className="text-sm text-felt-600">{t('book.daysRange')}</p>}
 
           <div className="rounded-2xl bg-white p-4 ring-1 ring-sand-200">
             <div className="flex items-baseline justify-between">
@@ -145,17 +146,17 @@ export function BookingDialog({ guide, defaultDays, onClose }: Props) {
             </div>
             <p className="mt-2 flex items-start gap-2 text-xs text-ink-soft">
               <Lock className="mt-0.5 size-3.5 shrink-0" />
-              Деньги замораживаются до завершения тура. Итоговую сумму подтвердит сервер.
+              {t('book.note')}
             </p>
           </div>
 
           {user ? (
             <Button type="submit" variant="secondary" size="lg" className="w-full" loading={create.isPending} disabled={!validDays || !validDate}>
-              Оплатить {validDays ? usd(estimate) : ''}
+              {t('book.pay', { amount: validDays ? usd(estimate) : '' })}
             </Button>
           ) : (
             <Button type="button" size="lg" className="w-full" onClick={goLogin}>
-              Войти, чтобы забронировать
+              {t('book.login')}
             </Button>
           )}
         </form>

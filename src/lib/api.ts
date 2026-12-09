@@ -21,6 +21,7 @@ import type {
   User,
 } from './types'
 import { MOCK_STATS, mockReview } from './mocks'
+import { t } from './i18n'
 
 export const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? 'https://konok-api.onrender.com'
 const TIMEOUT_MS = 60_000
@@ -90,10 +91,10 @@ async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
       })
     } catch {
       if (ctrl.signal.reason === 'timeout') {
-        throw new ApiError(0, 'Сервер не ответил за 60 секунд. Попробуйте ещё раз.')
+        throw new ApiError(0, t('err.timeout'))
       }
-      if (opts.signal?.aborted) throw new ApiError(-1, 'Запрос отменён')
-      throw new ApiError(0, 'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.')
+      if (opts.signal?.aborted) throw new ApiError(-1, t('err.cancelled'))
+      throw new ApiError(0, t('err.network'))
     }
 
     const text = await res.text()
@@ -108,7 +109,7 @@ async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
     if (!res.ok) {
       const serverMsg =
         data && typeof data === 'object' && 'error' in data ? String((data as { error: unknown }).error) : ''
-      const msg: string = serverMsg || `Ошибка сервера (${res.status})`
+      const msg: string = serverMsg || t('err.server', { status: res.status })
       if (res.status === 401 && user) {
         // пользователь удалён или база пересоздана — разлогиниваем
         authStore.clear()
@@ -117,7 +118,7 @@ async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
     }
     return data as T
   } catch (e) {
-    const err = e instanceof ApiError ? e : new ApiError(0, 'Неизвестная ошибка')
+    const err = e instanceof ApiError ? e : new ApiError(0, t('err.unknown'))
     if (!opts.silent && err.status !== -1 && !err.notDeployed) toast.error(err.message)
     throw err
   } finally {

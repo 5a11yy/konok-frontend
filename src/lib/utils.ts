@@ -1,19 +1,12 @@
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import { L } from './i18n'
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
 
 export const usd = (n: number | null | undefined) => (n == null ? '—' : `$${n.toLocaleString('en-US')}`)
 
-export const plural = (n: number, one: string, few: string, many: string) => {
-  const m10 = n % 10
-  const m100 = n % 100
-  if (m10 === 1 && m100 !== 11) return one
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few
-  return many
-}
-
-export const daysWord = (n: number) => `${n} ${plural(n, 'день', 'дня', 'дней')}`
+export const daysWord = (n: number) => L().days(n)
 
 export const initials = (name: string) =>
   name
@@ -24,7 +17,7 @@ export const initials = (name: string) =>
     .join('')
 
 export const formatDate = (iso: string) =>
-  new Date(iso.length === 10 ? iso + 'T00:00:00' : iso).toLocaleDateString('ru-RU', {
+  new Date(iso.length === 10 ? iso + 'T00:00:00' : iso).toLocaleDateString(L().dateLocale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

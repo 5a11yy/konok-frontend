@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Languages, MapPin, Sparkles } from 'lucide-react'
-import { REGIONS_SHORT } from '../lib/constants'
+import { regionShort } from '../lib/constants'
+import { t } from '../lib/i18n'
 import type { Guide } from '../lib/types'
 import { daysWord, usd } from '../lib/utils'
 import { GuideAvatar, Rating, TagList, languagesText } from './bits'
@@ -28,7 +29,7 @@ export function GuideCard({ guide: g, totalPrice, days, reason, onBook, index = 
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-soft">
             <span className="inline-flex items-center gap-1">
               <MapPin className="size-4" />
-              {REGIONS_SHORT[g.region]}
+              {regionShort(g.region)}
             </span>
             <Rating rating={g.rating} count={g.reviewsCount} />
           </div>
@@ -43,7 +44,7 @@ export function GuideCard({ guide: g, totalPrice, days, reason, onBook, index = 
       {reason ? (
         <div className="mt-4 rounded-2xl bg-sand-100 p-4">
           <div className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ochre-600">
-            <Sparkles className="size-3.5" /> Почему подходит
+            <Sparkles className="size-3.5" /> {t('card.why')}
           </div>
           <p className="text-sm leading-relaxed">{reason}</p>
         </div>
@@ -56,18 +57,18 @@ export function GuideCard({ guide: g, totalPrice, days, reason, onBook, index = 
           {totalPrice != null && days ? (
             <>
               <div className="font-display text-2xl font-bold">
-                {usd(totalPrice)} <span className="text-base font-semibold text-ink-soft">за {daysWord(days)}</span>
+                {usd(totalPrice)} <span className="text-base font-semibold text-ink-soft">{t('card.for', { days: daysWord(days) })}</span>
               </div>
-              <div className="text-sm text-ink-soft">{usd(g.pricePerDay)} / день</div>
+              <div className="text-sm text-ink-soft">{usd(g.pricePerDay)} {t('common.perDay')}</div>
             </>
           ) : (
             <div className="font-display text-2xl font-bold">
-              {usd(g.pricePerDay)} <span className="text-base font-semibold text-ink-soft">/ день</span>
+              {usd(g.pricePerDay)} <span className="text-base font-semibold text-ink-soft">{t('common.perDay')}</span>
             </div>
           )}
         </div>
         <Button variant="secondary" onClick={onBook}>
-          Забронировать
+          {t('common.book')}
         </Button>
       </div>
     </Card>

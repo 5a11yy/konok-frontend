@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import type { TripDay } from '../lib/types'
+import { t } from '../lib/i18n'
 
 export const DAY_COLORS = ['#d4882a', '#b23a2b', '#4f6f52', '#2f6f8f', '#7a4f9a', '#a0522d', '#2b2118']
 export const dayColor = (day: number) => DAY_COLORS[(day - 1) % DAY_COLORS.length]
@@ -74,9 +75,9 @@ export function TripMap({
         >
           <Popup>
             <b>
-              День {s.day}: {s.place.name}
+              {t('trip.day', { n: s.day })}: {s.place.name}
             </b>
-            {s.place.promoted && <div style={{ color: '#b86e1a', fontWeight: 700 }}>★ Рекомендуем</div>}
+            {s.place.promoted && <div style={{ color: '#b86e1a', fontWeight: 700 }}>★ {t('trip.recommended')}</div>}
             {s.note && <div style={{ marginTop: 4 }}>{s.note}</div>}
           </Popup>
         </Marker>

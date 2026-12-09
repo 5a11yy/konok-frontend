@@ -4,6 +4,7 @@ import { Compass, SearchX } from 'lucide-react'
 import { useGuide, useMatch } from '../lib/queries'
 import { useBookParam } from '../lib/useBookParam'
 import { daysWord } from '../lib/utils'
+import { t } from '../lib/i18n'
 import { isMatchFallback } from '../lib/aiFallback'
 import { AiFallbackNotice } from '../components/AiFallbackNotice'
 import { AiLoader } from '../components/AiLoader'
@@ -27,13 +28,13 @@ export default function Match() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <SearchBar initial={q} busy={m.isFetching} cta="Подобрать" onSubmit={(v) => nav(`/match?q=${encodeURIComponent(v)}`)} />
+      <SearchBar initial={q} busy={m.isFetching} cta={t('match.cta')} onSubmit={(v) => nav(`/match?q=${encodeURIComponent(v)}`)} />
 
       <div className="mt-6">
-        {!q && <EmptyState icon={<Compass className="size-7" />} title="Опишите поездку" text="Например: «5 дней, лошади, юрты, $600, Нарын»" />}
+        {!q && <EmptyState icon={<Compass className="size-7" />} title={t('match.emptyTitle')} text={t('match.emptyText')} />}
 
         {m.isFetching && !m.data && (
-          <AiLoader title="Подбираем гидов…" steps={['Разбираем ваш запрос…', 'Ищем гидов в нужном регионе…', 'Проверяем бюджет…', 'Объясняем, почему подходит каждый…']} />
+          <AiLoader title={t('match.loading')} steps={[t('match.step1'), t('match.step2'), t('match.step3'), t('match.step4')]} />
         )}
 
         {m.isError && !m.isFetching && <ErrorState message={m.error.message} onRetry={() => m.refetch()} />}
@@ -48,11 +49,11 @@ export default function Match() {
               <div className="mt-6">
                 <EmptyState
                   icon={<SearchX className="size-7" />}
-                  title="Подходящих гидов не нашлось"
-                  text={m.data.message ?? 'Попробуйте увеличить бюджет или выбрать другой регион.'}
+                  title={t('match.noneTitle')}
+                  text={m.data.message ?? t('match.noneText')}
                   action={
                     <Button variant="outline" onClick={() => nav(`/trip?q=${encodeURIComponent(q)}`)}>
-                      Построить маршрут самостоятельно
+                      {t('match.toSelf')}
                     </Button>
                   }
                 />
@@ -60,7 +61,7 @@ export default function Match() {
             ) : (
               <>
                 <p className="mt-4 text-sm text-ink-soft">
-                  {m.data.message ?? `Нашли ${m.data.guides.length} — цена за ${daysWord(days)}, фиксированная, без торга.`}
+                  {m.data.message ?? t('match.found', { n: m.data.guides.length, days: daysWord(days) })}
                 </p>
                 <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {m.data.guides.map((r, i) => (

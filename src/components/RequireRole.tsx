@@ -4,6 +4,7 @@ import { useAuth } from '../lib/auth'
 import type { Role } from '../lib/types'
 import { EmptyState } from './ui'
 import { ShieldAlert } from 'lucide-react'
+import { t } from '../lib/i18n'
 
 export function RequireRole({ role, children }: { role: Role; children: ReactNode }) {
   const { user } = useAuth()
@@ -14,8 +15,8 @@ export function RequireRole({ role, children }: { role: Role; children: ReactNod
       <div className="mx-auto max-w-xl px-4 py-16">
         <EmptyState
           icon={<ShieldAlert className="size-7" />}
-          title="Нет доступа"
-          text={role === 'GUIDE' ? 'Этот раздел доступен только гидам.' : 'Этот раздел доступен только туристам.'}
+          title={t('guard.title')}
+          text={role === 'GUIDE' ? t('guard.guides') : t('guard.tourists')}
         />
       </div>
     )

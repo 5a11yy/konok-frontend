@@ -3,8 +3,7 @@ import { useCreateReview } from '../lib/queries'
 import type { Booking } from '../lib/types'
 import { StarInput } from './bits'
 import { Button, Dialog, Label, Textarea } from './ui'
-
-const HINTS = ['', 'Плохо', 'Так себе', 'Нормально', 'Хорошо', 'Отлично!']
+import { L, t } from '../lib/i18n'
 
 export function ReviewDialog({
   booking,
@@ -36,29 +35,29 @@ export function ReviewDialog({
   }
 
   return (
-    <Dialog open onClose={onClose} title={`Отзыв о гиде ${booking.guideName}`}>
+    <Dialog open onClose={onClose} title={t('review.title', { name: booking.guideName })}>
       <form onSubmit={submit} className="space-y-4">
         <div>
-          <Label>Оценка</Label>
+          <Label>{t('review.rating')}</Label>
           <div className="flex items-center gap-3">
             <StarInput value={rating} onChange={setRating} />
-            <span className="text-sm font-semibold text-ink-soft">{HINTS[rating]}</span>
+            <span className="text-sm font-semibold text-ink-soft">{L().reviewHints[rating]}</span>
           </div>
         </div>
         <div>
-          <Label htmlFor="review">Комментарий</Label>
+          <Label htmlFor="review">{t('review.comment')}</Label>
           <Textarea
             id="review"
             rows={4}
             maxLength={1000}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="Что понравилось, что запомнилось, кому порекомендуете этого гида?"
+            placeholder={t('review.ph')}
             required
           />
         </div>
         <Button type="submit" variant="secondary" size="lg" className="w-full" loading={m.isPending} disabled={!text.trim()}>
-          Отправить отзыв
+          {t('review.submit')}
         </Button>
       </form>
     </Dialog>
