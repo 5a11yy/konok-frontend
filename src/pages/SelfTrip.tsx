@@ -4,6 +4,8 @@ import { Coffee, Map as MapIcon, Star, UserRoundCheck } from 'lucide-react'
 import { PLACE_TYPES, label } from '../lib/constants'
 import { useSelfTrip } from '../lib/queries'
 import { cn } from '../lib/utils'
+import { isTripFallback } from '../lib/aiFallback'
+import { AiFallbackNotice } from '../components/AiFallbackNotice'
 import { AiLoader } from '../components/AiLoader'
 import { ParamChips } from '../components/bits'
 import { SearchBar } from '../components/SearchBar'
@@ -44,6 +46,9 @@ export default function SelfTrip() {
         {t.data && (
           <>
             <ParamChips params={t.data.params} />
+            {isTripFallback(t.data) && (
+              <AiFallbackNotice kind="trip" receivedAt={t.dataUpdatedAt} onRetry={() => t.refetch()} retrying={t.isFetching} />
+            )}
             <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <div className="order-2 space-y-6 lg:order-1">
                 {t.data.days.map((d) => (

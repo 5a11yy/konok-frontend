@@ -71,6 +71,8 @@ export interface MatchResponse {
   params: TripParams
   guides: MatchedGuide[]
   message: string | null
+  /** необязательный флаг от бэкенда: ответ собран шаблоном, AI был недоступен */
+  aiFallback?: boolean
 }
 
 export interface TripStop {
@@ -87,6 +89,7 @@ export interface TripDay {
 export interface SelfTripResponse {
   params: TripParams
   days: TripDay[]
+  aiFallback?: boolean
 }
 
 export interface Review {

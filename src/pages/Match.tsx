@@ -4,6 +4,8 @@ import { Compass, SearchX } from 'lucide-react'
 import { useGuide, useMatch } from '../lib/queries'
 import { useBookParam } from '../lib/useBookParam'
 import { daysWord } from '../lib/utils'
+import { isMatchFallback } from '../lib/aiFallback'
+import { AiFallbackNotice } from '../components/AiFallbackNotice'
 import { AiLoader } from '../components/AiLoader'
 import { BookingDialog } from '../components/BookingDialog'
 import { GuideCard } from '../components/GuideCard'
@@ -39,6 +41,9 @@ export default function Match() {
         {m.data && (
           <>
             <ParamChips params={m.data.params} />
+            {isMatchFallback(m.data) && (
+              <AiFallbackNotice kind="match" receivedAt={m.dataUpdatedAt} onRetry={() => m.refetch()} retrying={m.isFetching} />
+            )}
             {m.data.guides.length === 0 ? (
               <div className="mt-6">
                 <EmptyState
