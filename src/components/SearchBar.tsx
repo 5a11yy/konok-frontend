@@ -4,7 +4,9 @@ import { Button } from './ui'
 
 export function SearchBar({ initial, onSubmit, busy, cta }: { initial: string; onSubmit: (q: string) => void; busy?: boolean; cta: string }) {
   const [v, setV] = useState(initial)
-  useEffect(() => setV(initial), [initial])
+  useEffect(() => {
+    setV(initial)
+  }, [initial])
   return (
     <form
       className="flex gap-2 rounded-2xl bg-white p-2 ring-1 ring-sand-200 shadow-sm"

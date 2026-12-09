@@ -23,7 +23,7 @@ export default function SelfTrip() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <SearchBar initial={q} busy={t.isFetching} cta="Построить" onSubmit={(v) => nav(`/trip?q=${encodeURIComponent(v)}`)} />
 
       <div className="mt-6">

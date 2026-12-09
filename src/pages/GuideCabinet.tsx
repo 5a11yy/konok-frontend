@@ -45,7 +45,9 @@ function MultiChips({ options, value, onChange }: { options: Record<string, stri
 function ProfileForm({ guide }: { guide: Guide }) {
   const [f, setF] = useState<UpdateGuideRequest>(() => toForm(guide))
   const upd = useUpdateMyGuide()
-  useEffect(() => setF(toForm(guide)), [guide])
+  useEffect(() => {
+    setF(toForm(guide))
+  }, [guide])
   const set = <K extends keyof UpdateGuideRequest>(k: K, v: UpdateGuideRequest[K]) => setF((p) => ({ ...p, [k]: v }))
   const dirty = JSON.stringify(f) !== JSON.stringify(toForm(guide))
   const valid = f.name.trim() && f.specialties.length > 0 && f.languages.length > 0 && f.pricePerDay >= 1 && f.pricePerDay <= 1000
