@@ -6,6 +6,16 @@ import { AuthProvider } from './lib/auth'
 import App from './App'
 import './index.css'
 
+// После нового деплоя старые чанки исчезают: если ленивый экран не загрузился, перезагружаем страницу один раз.
+window.addEventListener('vite:preloadError', (e) => {
+  e.preventDefault()
+  if (!sessionStorage.getItem('konok.reloaded')) {
+    sessionStorage.setItem('konok.reloaded', '1')
+    window.location.reload()
+  }
+})
+window.addEventListener('load', () => setTimeout(() => sessionStorage.removeItem('konok.reloaded'), 10_000))
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
