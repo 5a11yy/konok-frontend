@@ -41,7 +41,7 @@ export default function Home() {
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-ochre-600 ring-1 ring-sand-300">
             <Sparkles className="size-3.5" /> {t('home.badge')}
           </span>
-          <h1 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
             {t('home.title1')}
             <br />
             <span className="text-ochre-600">{t('home.title2')}</span>

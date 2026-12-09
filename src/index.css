@@ -2,8 +2,9 @@
 @import 'leaflet/dist/leaflet.css';
 
 @theme {
-  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Unbounded', 'Manrope', ui-sans-serif, sans-serif;
+  /* Шрифты с полной кириллицей, включая кыргызские ң, ө, ү */
+  --font-sans: 'Onest', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Geologica', 'Onest', ui-sans-serif, sans-serif;
 
   --color-sand-50: #fcfaf6;
   --color-sand-100: #f7f1e7;
