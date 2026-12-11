@@ -2,7 +2,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { api } from './api'
-import { t } from './i18n'
+import { getLang, t } from './i18n'
 import { usd } from './utils'
 import type { Region, UpdateGuideRequest } from './types'
 
@@ -15,26 +15,30 @@ export const useGuide = (id: number) =>
 export const usePlaces = (region?: Region | null) =>
   useQuery({ queryKey: ['places', region ?? 'all'], queryFn: () => api.places(region) })
 
-/** AI-подбор. Кэшируем по тексту, чтобы «назад» и обновление не слали повторный запрос в AI. */
-export const useMatch = (text: string) =>
-  useQuery({
-    queryKey: ['match', text],
-    queryFn: ({ signal }) => api.match(text, signal),
+/** AI-подбор. Кэшируем по тексту и языку, чтобы «назад» и обновление не слали повторный запрос в AI. */
+export const useMatch = (text: string) => {
+  const lang = getLang()
+  return useQuery({
+    queryKey: ['match', text, lang],
+    queryFn: ({ signal }) => api.match(text, lang, signal),
     enabled: text.trim().length > 0,
     staleTime: Infinity,
     gcTime: 30 * 60_000,
     retry: false,
   })
+}
 
-export const useSelfTrip = (text: string) =>
-  useQuery({
-    queryKey: ['self-trip', text],
-    queryFn: ({ signal }) => api.selfTrip(text, signal),
+export const useSelfTrip = (text: string) => {
+  const lang = getLang()
+  return useQuery({
+    queryKey: ['self-trip', text, lang],
+    queryFn: ({ signal }) => api.selfTrip(text, lang, signal),
     enabled: text.trim().length > 0,
     staleTime: Infinity,
     gcTime: 30 * 60_000,
     retry: false,
   })
+}
 
 export const useMyBookings = (enabled = true) =>
   useQuery({ queryKey: ['me', 'bookings'], queryFn: api.myBookings, enabled })

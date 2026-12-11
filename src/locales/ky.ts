@@ -254,6 +254,7 @@ const ky: Locale = {
     'cab.touristPaid': 'Турист төлөдү',
     'cab.commission': 'комиссия',
     'cab.you': 'сизге',
+    'cab.refunded': 'Туристке кайтарылды',
     'cab.cancel': 'Жокко чыгаруу',
     'cab.complete': 'Турду аяктоо',
     'cab.profile': 'Профиль',

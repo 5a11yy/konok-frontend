@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { Info } from 'lucide-react'
 import { regionShort } from '../lib/constants'
@@ -6,8 +7,25 @@ import { useRegionStats } from '../lib/queries'
 import { usd } from '../lib/utils'
 import { Card, ErrorState, Skeleton } from '../components/ui'
 
+/** На узком экране 7 подписей регионов не помещаются в строку: наклоняем их. */
+function useNarrow(maxWidth = 640) {
+  const query = `(max-width: ${maxWidth}px)`
+  const [narrow, setNarrow] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const on = () => setNarrow(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [query])
+  return narrow
+}
+
 export default function Dashboard() {
   const q = useRegionStats()
+  const narrow = useNarrow()
+  const xAxis = narrow
+    ? { tick: { fontSize: 11, fill: '#5c4d3f' }, angle: -40, textAnchor: 'end' as const, height: 70 }
+    : { tick: { fontSize: 12, fill: '#5c4d3f' } }
   const rows = (q.data?.data ?? []).map((r) => ({ ...r, name: regionShort(r.region) })).sort((a, b) => b.revenue - a.revenue)
   const total = rows.reduce((s, r) => ({ bookings: s.bookings + r.bookings, revenue: s.revenue + r.revenue, commission: s.commission + r.commission }), { bookings: 0, revenue: 0, commission: 0 })
 
@@ -49,7 +67,7 @@ export default function Dashboard() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={rows} margin={{ left: -10, right: 8 }}>
                   <CartesianGrid vertical={false} stroke="#eee2cf" />
-                  <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#5c4d3f' }} axisLine={false} tickLine={false} interval={0} />
+                  <XAxis dataKey="name" {...xAxis} axisLine={false} tickLine={false} interval={0} />
                   <YAxis tick={{ fontSize: 12, fill: '#5c4d3f' }} axisLine={false} tickLine={false} />
                   <Tooltip formatter={(v) => usd(Number(v))} cursor={{ fill: '#f7f1e7' }} contentStyle={{ borderRadius: 12, border: '1px solid #eee2cf' }} />
                   <Legend wrapperStyle={{ fontSize: 13 }} />
@@ -65,7 +83,7 @@ export default function Dashboard() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={rows} margin={{ left: -20, right: 8 }}>
                   <CartesianGrid vertical={false} stroke="#eee2cf" />
-                  <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#5c4d3f' }} axisLine={false} tickLine={false} interval={0} />
+                  <XAxis dataKey="name" {...xAxis} axisLine={false} tickLine={false} interval={0} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#5c4d3f' }} axisLine={false} tickLine={false} />
                   <Tooltip cursor={{ fill: '#f7f1e7' }} contentStyle={{ borderRadius: 12, border: '1px solid #eee2cf' }} />
                   <Bar dataKey="bookings" name={t('stats.bookingsShort')} fill="#2f6f8f" radius={[6, 6, 0, 0]} />

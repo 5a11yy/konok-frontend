@@ -187,8 +187,16 @@ export default function GuideCabinet() {
             </div>
             <div className="mt-4 flex flex-col gap-3 border-t border-sand-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="text-sm text-ink-soft">
-                {t('cab.touristPaid')} <b className="text-ink">{usd(b.totalPrice)}</b> · {t('cab.commission')} {usd(b.commission)} · {t('cab.you')}{' '}
-                <b className="text-steppe-600">{usd(b.guidePayout)}</b>
+                {b.status === 'CANCELLED' ? (
+                  <>
+                    {t('cab.refunded')} <b className="text-ink">{usd(b.totalPrice)}</b>
+                  </>
+                ) : (
+                  <>
+                    {t('cab.touristPaid')} <b className="text-ink">{usd(b.totalPrice)}</b> · {t('cab.commission')} {usd(b.commission)} · {t('cab.you')}{' '}
+                    <b className="text-steppe-600">{usd(b.guidePayout)}</b>
+                  </>
+                )}
               </div>
               {b.status === 'PAID_HELD' && (
                 <div className="flex gap-2">
