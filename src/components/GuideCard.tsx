@@ -52,7 +52,7 @@ export function GuideCard({ guide: g, totalPrice, days, reason, onBook, index = 
         <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-ink-soft">{g.description}</p>
       )}
 
-      <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+      <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-5">
         <div>
           {totalPrice != null && days ? (
             <>
@@ -62,7 +62,7 @@ export function GuideCard({ guide: g, totalPrice, days, reason, onBook, index = 
               <div className="text-sm text-ink-soft">{usd(g.pricePerDay)} {t('common.perDay')}</div>
             </>
           ) : (
-            <div className="font-display text-2xl font-bold">
+            <div className="whitespace-nowrap font-display text-2xl font-bold">
               {usd(g.pricePerDay)} <span className="text-base font-semibold text-ink-soft">{t('common.perDay')}</span>
             </div>
           )}

@@ -78,6 +78,7 @@ const ky: Locale = {
   },
 
   t: {
+    'meta.title': 'Konok — Кыргызстан боюнча гиддер жана маршруттар',
     'nav.guides': 'Гиддер',
     'nav.self': 'Өз алдынча',
     'nav.trips': 'Менин сапарларым',

@@ -140,7 +140,8 @@ export const api = {
     request<User>('/api/auth/login', { method: 'POST', body: { email, name: name || undefined } }),
 
   guides: (region?: Region | null) => request<Guide[]>('/api/guides' + qs({ region })),
-  guide: (id: number) => request<Guide>(`/api/guides/${id}`),
+  // без toast: ошибку (в т.ч. «гид не найден») показывает сама страница
+  guide: (id: number) => request<Guide>(`/api/guides/${id}`, { silent: true }),
   myGuide: () => request<Guide>('/api/guides/me'),
   updateMyGuide: (body: UpdateGuideRequest) => request<Guide>('/api/guides/me', { method: 'PUT', body }),
 

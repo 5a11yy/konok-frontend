@@ -77,6 +77,7 @@ const en: Locale = {
   },
 
   t: {
+    'meta.title': 'Konok — guides and routes across Kyrgyzstan',
     'nav.guides': 'Guides',
     'nav.self': 'On my own',
     'nav.trips': 'My trips',
