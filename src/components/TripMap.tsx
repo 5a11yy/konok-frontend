@@ -18,8 +18,24 @@ const pin = (n: number, color: string, active: boolean) =>
 function FitBounds({ points }: { points: [number, number][] }) {
   const map = useMap()
   useEffect(() => {
-    if (points.length === 1) map.setView(points[0], 10)
-    else if (points.length > 1) map.fitBounds(L.latLngBounds(points), { padding: [40, 40] })
+    // Контейнер карты может поменять размер после первого рендера (анимация, мобильная вёрстка):
+    // пересчитываем размер и границы, иначе крайние маркеры обрезаются.
+    const fit = () => {
+      map.invalidateSize()
+      if (points.length === 1) map.setView(points[0], 10)
+      else if (points.length > 1) map.fitBounds(L.latLngBounds(points), { padding: [40, 40] })
+    }
+    fit()
+    let w = map.getContainer().clientWidth
+    const ro = new ResizeObserver(() => {
+      const nw = map.getContainer().clientWidth
+      if (nw !== w) {
+        w = nw
+        fit()
+      }
+    })
+    ro.observe(map.getContainer())
+    return () => ro.disconnect()
   }, [map, points])
   return null
 }

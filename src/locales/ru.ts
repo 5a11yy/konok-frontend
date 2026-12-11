@@ -84,6 +84,7 @@ const ru = {
   },
 
   t: {
+    'meta.title': 'Konok — гиды и маршруты по Кыргызстану',
     'nav.guides': 'Гиды',
     'nav.self': 'Самостоятельно',
     'nav.trips': 'Мои поездки',

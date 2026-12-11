@@ -24,7 +24,13 @@ const detect = (): Lang => {
 }
 
 let current: Lang = detect()
-document.documentElement.lang = current
+
+/** lang у <html> и заголовок вкладки — на языке интерфейса */
+const applyDocument = (l: Lang) => {
+  document.documentElement.lang = l
+  document.title = LOCALES[l].t['meta.title']
+}
+applyDocument(current)
 
 export const getLang = () => current
 export const L = (): Locale => LOCALES[current]
@@ -42,7 +48,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const setLang = (l: Lang) => {
     current = l
     localStorage.setItem(KEY, l)
-    document.documentElement.lang = l
+    applyDocument(l)
     setState(l)
   }
   return (

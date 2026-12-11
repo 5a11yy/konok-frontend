@@ -16,12 +16,14 @@ export const initials = (name: string) =>
     .map((w) => w[0]!.toUpperCase())
     .join('')
 
-export const formatDate = (iso: string) =>
-  new Date(iso.length === 10 ? iso + 'T00:00:00' : iso).toLocaleDateString(L().dateLocale, {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
+// Не во всех браузерах есть кыргызская локаль в Intl (тогда даты выходят по-русски), поэтому KY форматируем сами.
+const KY_MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
+
+export const formatDate = (iso: string) => {
+  const d = new Date(iso.length === 10 ? iso + 'T00:00:00' : iso)
+  if (L().code === 'ky') return `${d.getDate()}-${KY_MONTHS[d.getMonth()]}, ${d.getFullYear()}-ж.`
+  return d.toLocaleDateString(L().dateLocale, { day: 'numeric', month: 'long', year: 'numeric' })
+}
 
 /** Дата конца тура: startDate + days - 1 */
 export const endDate = (start: string, days: number) => addDaysISO(start, days - 1)

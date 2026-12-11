@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Languages, Lock, MapPin, Wallet } from 'lucide-react'
 import { languageName, regionName, tagName } from '../lib/constants'
+import type { ApiError } from '../lib/api'
 import { t } from '../lib/i18n'
 import { useGuide } from '../lib/queries'
 import { useBookParam } from '../lib/useBookParam'
@@ -23,7 +24,7 @@ export default function GuideProfile() {
       {g.isLoading && <Skeleton className="mt-4 h-96 rounded-3xl" />}
       {g.isError && (
         <div className="mt-4">
-          <ErrorState message={g.error.message} onRetry={() => g.refetch()} />
+          <ErrorState message={g.error.message} onRetry={(g.error as ApiError).status === 404 ? undefined : () => g.refetch()} />
         </div>
       )}
 
@@ -65,7 +66,7 @@ export default function GuideProfile() {
             <div className="flex items-center gap-2 text-sm text-ink-soft">
               <Wallet className="size-4" /> {t('profile.fixed')}
             </div>
-            <div className="mt-1 font-display text-3xl font-bold">
+            <div className="mt-1 whitespace-nowrap font-display text-3xl font-bold">
               {usd(g.data.pricePerDay)} <span className="text-base font-semibold text-ink-soft">{t('common.perDay')}</span>
             </div>
             <Button variant="secondary" size="lg" className="mt-5 w-full" onClick={() => book.open(g.data.id)}>
