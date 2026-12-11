@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Coffee, Map as MapIcon, Star, UserRoundCheck } from 'lucide-react'
+import { Coffee, Map as MapIcon, MapPinOff, Star, UserRoundCheck } from 'lucide-react'
 import { placeTypeName } from '../lib/constants'
 import { t } from '../lib/i18n'
 import { useSelfTrip } from '../lib/queries'
@@ -44,7 +44,15 @@ export default function SelfTrip() {
 
         {trip.isError && !trip.isFetching && <ErrorState message={trip.error.message} onRetry={() => trip.refetch()} />}
 
-        {trip.data && (
+        {trip.data && trip.data.days.length === 0 && (
+          <EmptyState
+            icon={<MapPinOff className="size-7" />}
+            title={t('trip.noneTitle')}
+            text={trip.data.message || t('trip.noneText')}
+          />
+        )}
+
+        {trip.data && trip.data.days.length > 0 && (
           <>
             <ParamChips params={trip.data.params} />
             {isTripFallback(trip.data) && (

@@ -89,6 +89,8 @@ export interface TripDay {
 export interface SelfTripResponse {
   params: TripParams
   days: TripDay[]
+  /** Подсказка, когда запрос не про поездку по Кыргызстану (тогда days пустой). */
+  message?: string | null
   aiFallback?: boolean
 }
 

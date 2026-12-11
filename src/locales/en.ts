@@ -229,6 +229,8 @@ const en: Locale = {
     'trip.cta': 'Plan',
     'trip.emptyTitle': 'A route for an independent trip',
     'trip.emptyText': 'Describe where and for how long: “3 days at Issyk-Kul, canyons and the lake”. AI will plan a day-by-day route from verified places.',
+    'trip.noneTitle': 'No route this time',
+    'trip.noneText': 'I plan trips around Kyrgyzstan. Describe your trip: how many days, where and what you want to see.',
     'trip.loading': 'Planning your route…',
     'trip.step1': 'Reading your request…',
     'trip.step2': 'Choosing places from our database…',
