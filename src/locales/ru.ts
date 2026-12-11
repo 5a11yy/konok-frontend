@@ -260,6 +260,7 @@ const ru = {
     'cab.touristPaid': 'Турист заплатил',
     'cab.commission': 'комиссия',
     'cab.you': 'вам',
+    'cab.refunded': 'Туристу возвращено',
     'cab.cancel': 'Отменить',
     'cab.complete': 'Завершить тур',
     'cab.profile': 'Профиль',

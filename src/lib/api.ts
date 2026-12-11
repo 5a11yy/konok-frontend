@@ -21,7 +21,7 @@ import type {
   User,
 } from './types'
 import { MOCK_STATS, mockReview } from './mocks'
-import { t } from './i18n'
+import { t, type Lang } from './i18n'
 
 export const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? 'https://konok-api.onrender.com'
 const TIMEOUT_MS = 60_000
@@ -144,10 +144,11 @@ export const api = {
   myGuide: () => request<Guide>('/api/guides/me'),
   updateMyGuide: (body: UpdateGuideRequest) => request<Guide>('/api/guides/me', { method: 'PUT', body }),
 
-  match: (text: string, signal?: AbortSignal) =>
-    request<MatchResponse>('/api/match', { method: 'POST', body: { text }, signal }),
-  selfTrip: (text: string, signal?: AbortSignal) =>
-    request<SelfTripResponse>('/api/self-trip', { method: 'POST', body: { text }, signal }),
+  // lang: язык ответа AI (причины подбора, заметки к местам, подсказки) — ru / en / ky.
+  match: (text: string, lang: Lang, signal?: AbortSignal) =>
+    request<MatchResponse>('/api/match', { method: 'POST', body: { text, lang }, signal }),
+  selfTrip: (text: string, lang: Lang, signal?: AbortSignal) =>
+    request<SelfTripResponse>('/api/self-trip', { method: 'POST', body: { text, lang }, signal }),
   places: (region?: Region | null) => request<Place[]>('/api/places' + qs({ region })),
 
   createBooking: (body: { guideId: number; startDate: string; days: number }) =>

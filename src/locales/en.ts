@@ -253,6 +253,7 @@ const en: Locale = {
     'cab.touristPaid': 'Tourist paid',
     'cab.commission': 'commission',
     'cab.you': 'you get',
+    'cab.refunded': 'Refunded to the tourist',
     'cab.cancel': 'Cancel',
     'cab.complete': 'Complete tour',
     'cab.profile': 'Profile',
